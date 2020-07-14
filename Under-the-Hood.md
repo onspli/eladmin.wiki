@@ -35,14 +35,15 @@ Logout. Returns `UnathorizedException` if ajax request, or redirect to `.`
 ```
 ?elalogin
 ```
-Login. Passing credentials is a scope of authorization module.
+Login. Passing credentials is a scope of authorization module. Redirect to `.` if it isn't ajax request.
 
 ```
 ?elamodule=<elakey>
 ```
-Render specific module.
+Render webpage with the admin interface of the module.
 
 ```
 ?elamodule=<elakey>&elaaction=<action>&elatoken=<csrftoken>
 ```
-Run an action of specific module. Passing values is a scope of the module.
+Run an action of the module. Passing values and response format is a scope of the module. Redirect to `.` if it isn't ajax request.
+
