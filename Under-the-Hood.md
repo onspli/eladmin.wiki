@@ -12,4 +12,37 @@ class MyEladmin extends Eladmin
 $myeladmin = new MyEladmin;
 $myeladmin->run();
 ```
-Module is any class which uses `Module\Module` or some derived trait.
+A module is any class which uses `Module\Module` or some derived trait.
+
+Each module is identified by its `elakey` which is equal to its index in `Eladmin::$modules` array. The `elakey` of Eladmin core is an empty string.
+
+### Requests
+```
+.
+```
+Show login page or reditect to first authorized module (if already logged in).
+
+```
+?elaasset=<path>
+```
+Render asset. `path` is relative to `assets` directory
+
+```
+?elalogout
+```
+Logout. Returns `UnathorizedException` if ajax request, or redirect to `.`
+
+```
+?elalogin
+```
+Login. Passing credentials is a scope of authorization module.
+
+```
+?elamodule=<elakey>
+```
+Render specific module.
+
+```
+?elamodule=<elakey>&elaaction=<action>&elatoken=<csrftoken>
+```
+Run an action of specific module. Passing values is a scope of the module.
