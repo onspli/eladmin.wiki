@@ -8,7 +8,7 @@ The core which generates the admin interface and process requests. The simpliest
 class MyEladmin extends Eladmin {
   protected $modules = [ModuleA::class, ModuleB::class];
 }
-$myeladmin = new MyEladmin;
+$myeladmin = new MyEladmin();
 $myeladmin->run();
 ```
 A module is any class which uses `Module\Module` or some derived trait.
