@@ -45,5 +45,5 @@ Render webpage with the admin interface of the module.
 ```
 ?elamodule=<elakey>&elaaction=<action>&elatoken=<csrftoken>
 ```
-Run an action of the module. Passing values and response format is a scope of the module. Redirect to `.` if it isn't ajax request.
+Run an action of the module. Passing values and response format is a scope of the module.
 
