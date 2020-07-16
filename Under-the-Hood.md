@@ -49,7 +49,7 @@ Run an action of the module. Passing values and response format is a scope of th
 ### Configuration
 Override these properties to configure Eladmin.
 ```php
-// override to register admin modules (i.e. eloquent models).
+// override to register admin modules
 protected $modules = [];
 
 // override to set administration title
@@ -58,16 +58,16 @@ protected $title = "Eladmin";
 // override to set language
 protected $lang = "en_US";
 
-// override to use advanced authorization null to disable authorization completely
+// override to use advanced authorization, set to null to disable authorization completely
 protected $auth = User::class;
 
 // override to set Blade cache directory
 protected $cache = __DIR__ . '/../cache';
 
-// override to set blade views directory, either string or array
+// override to extend blade views directory
 protected $views = null;
 
-// override to set monolog report level, null for no output
+// override to set monolog report level, null disables logging
 protected $logLevel = \Monolog\Logger::ERROR;
 ```
 
@@ -98,21 +98,21 @@ final public function modulekey() : ?string
 final public function CSRFToken() : string 
 
 // Create request url
-final public function request(?string $action, $module, array $args = []) : string 
+final public function request($module, ?string $action = null, array $args = []) : string 
 
-// Create asset url, file path relative to /assets directory
-final public function asset(string $file, ?string $version = null) : string 
+// Create asset url, file path relative to /assets directory. Default $version = time()
+final public function asset(string $path, ?string $version = null) : string 
 
 // Returns username to show it in templates. Returns null if authorization is off.
 final public function username() : ?string
 
 // Returns true if user is authorized to run the action of the module.
-final public function auth(?string $action, $module) : bool 
+final public function auth($module, ?string $action = null) : bool 
 
-// Return module instance. Call without argument to get requested module instance.
-final public function module(?string $key = null) 
+// Return module instance or null if not authorized. Default $elakey = modulekey()
+final public function module(?string $elakey = null) : ?object 
 
-// Return instances of all authorized modules.
+// Return instances of all modules user is authorized to work with.
 final public function modules() : array 
 
 ```
