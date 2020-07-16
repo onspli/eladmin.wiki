@@ -114,6 +114,11 @@ final public function module(?string $elakey = null) : ?object
 
 // Return instances of all modules user is authorized to work with.
 final public function modules() : array 
+```
+Static public interace:
+```
+// Check if class is eladmin module.
+final static public function isModule($class) : bool 
 
 // Render a view. Passes $args and instance of eladmin as $eladmin to the template.
 final public function view(string $template, array $args = []) : string 
