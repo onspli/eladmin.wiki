@@ -185,4 +185,47 @@ private function initMonolog() : void
 
 ```
 
+## Module trait
+```php
+private $eladmin = null;
+private $elakey = null;
+
+// Each module has to be initialized with eladmin instance and its own elakey.
+public function elaInit($eladmin, $elakey)
+
+// Return moduls elakey
+final public function elakey() : string
+
+final public function elaAuth(?string $action = null) : bool 
+
+public function elaGetTitle(): string 
+
+public function elaGetIcon(): string 
+
+final public function elaGetAuthorizedRoles(): array
+
+private $elaActionNamesNormalized = false;
+final public function elaGetAuthorizedRolesActions(): array
+
+final public function elaSetAuthorizedRolesAction($action, $roles)
+
+// Return url for this module.
+final public function elaRequest($action = null, $args=[]) : string
+
+// override to set views prefix (directory)
+protected function elaViewsPrefix(): string
+final public function elaGetView(string $key): string
+final public function elaView(string $name, array $args=[]) : string
+
+// Return instance where requested action should be run. Returns self by default.
+public function elaGetActionInstance()
+
+final public function elaAction_script()
+
+final public function elaOutText(?string $str = null)
+final public function elaOutHtml(?string $str = null)
+final public function elaOutJson(?array $json = null)
+
+```
+
 
