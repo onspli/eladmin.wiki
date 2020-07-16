@@ -59,7 +59,7 @@ protected $title = "Eladmin";
 protected $lang = "en_US";
 
 // override to use advanced authorization, set to null to disable authorization completely
-protected $auth = User::class;
+protected $auth = Auth\Password::class;
 
 // override to set Blade cache directory
 protected $cache = __DIR__ . '/../cache';
@@ -69,6 +69,9 @@ protected $views = null;
 
 // override to set monolog report level, null disables logging
 protected $logLevel = \Monolog\Logger::ERROR;
+
+// override to set monolog log file
+protected $logFile = __DIR__ . '/../mono.log';
 ```
 
 ### Public Interface
