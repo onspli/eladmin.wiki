@@ -242,7 +242,7 @@ final public function elaGetRoles($action = null) : array
 final public function elaSetRoles(array $roles, $action = null) : void 
 
 // Actions will be called on instance of this module returned by this method. Default is $this.
-public function elaGetInstanceForAction() : object
+final public function elaGetInstanceForAction() : object
 
 // Convinient method for plain text output. Sets HTTP header text/plain and echo $str.
 final public function elaOutText(?string $str = null) : void
