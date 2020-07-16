@@ -115,6 +115,9 @@ final public function module(?string $elakey = null) : ?object
 // Return instances of all modules user is authorized to work with.
 final public function modules() : array 
 
+// Render a view. Passes $args and instance of eladmin as $eladmin to the template.
+final public function view(string $template, array $args = []) : string 
+
 ```
 
 
