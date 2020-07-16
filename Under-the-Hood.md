@@ -109,6 +109,12 @@ final public function username() : ?string
 // Returns true if user is authorized to run the action of the module.
 final public function auth(?string $action, $module) : bool 
 
+// Return module instance. Call without argument to get requested module instance.
+final public function module(?string $key = null) 
+
+// Return instances of all authorized modules.
+final public function modules() : array 
+
 ```
 
 
