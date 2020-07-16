@@ -218,7 +218,7 @@ private $elakey = null;
 private $elaActionNamesNormalized = false;
 
 // Each module has to be initialized with eladmin instance and its own elakey.
-final public function elaInit($eladmin, $elakey)
+final public function elaInit($eladmin, $elakey) : void
 
 // Each module has its elakey - index in modules array - used to address requests.
 final public function elakey() : string
@@ -239,19 +239,19 @@ final public function elaRequest($action = null, $args = []) : string
 final public function elaGetRoles($action = null) : array
 
 // Set roles authorized to work with the module, or specific action. Empty array means any role is authorized.
-final public function elaSetRoles(array $roles, $action = null) : array 
+final public function elaSetRoles(array $roles, $action = null) : void 
 
 // Actions will be called on instance of this module returned by this method. Default is $this.
-public function elaGetInstanceForAction()
+public function elaGetInstanceForAction() : object
 
 // Convinient method for plain text output. Sets HTTP header text/plain and echo $str.
-final public function elaOutText(?string $str = null)
+final public function elaOutText(?string $str = null) : void
 
 // Convinient method for html output. Sets HTTP header text/html and echo $str.
-final public function elaOutHtml(?string $str = null)
+final public function elaOutHtml(?string $str = null) : void
 
 // Convinient method for json output. Sets HTTP header application/json and echo serialized $json.
-final public function elaOutJson(?array $json = null)
+final public function elaOutJson(?array $json = null) : void
 
 // nvm
 protected function elaViewsPrefix(): string
