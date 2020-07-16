@@ -194,44 +194,70 @@ Trait's code is simply copied into class which is using it. To minimalise possib
 Module needs to have access to Eladmin core object and it needs to know its elakey. These properties are initialized by calling `elaInit` method.
 
 ```php
+// Eladmin core instance
 private $eladmin = null;
+
+// Module's elakey
 private $elakey = null;
 
-// Each module has to be initialized with eladmin instance and its own elakey.
-public function elaInit($eladmin, $elakey)
+// override to set module's name
+// protected $elaTitle = class_basename(static::class);
 
-// Return moduls elakey
+// override to set module's icon
+// protected $elaIcon = '<i class="fas fa-puzzle-piece"></i>';
+
+// override to set authorized roles. empty array means any role
+// protected $elaRoles = [];
+
+// override to set authorized roles. empty array means any role.
+// It doesn't make sanse to have actions no one can perform.
+// format ['read' => [], 'write' => ['admin']]
+// protected $elaActionRoles = [];
+
+// action names for elaActionRoles is expensive, we want to do it only once
+private $elaActionNamesNormalized = false;
+
+// Each module has to be initialized with eladmin instance and its own elakey.
+final public function elaInit($eladmin, $elakey)
+
+// Each module has its elakey - index in modules array - used to address requests.
 final public function elakey() : string
 
+// Check if user is authorized to do action, or athorized to access module at all.
 final public function elaAuth(?string $action = null) : bool 
 
-public function elaGetTitle(): string 
+// Get name of the module.
+public function elaGetTitle() : string
 
-public function elaGetIcon(): string 
-
-final public function elaGetAuthorizedRoles(): array
-
-private $elaActionNamesNormalized = false;
-final public function elaGetAuthorizedRolesActions(): array
-
-final public function elaSetAuthorizedRolesAction($action, $roles)
+// Get icon of the module.
+public function elaGetIcon() : string 
 
 // Return url for this module.
-final public function elaRequest($action = null, $args=[]) : string
+final public function elaRequest($action = null, $args = []) : string 
 
-// override to set views prefix (directory)
+// Get roles authorized to work with the module, or specific action. Empty array means any role is authorized.
+final public function elaGetRoles($action = null) : array
+
+// Set roles authorized to work with the module, or specific action. Empty array means any role is authorized.
+final public function elaSetRoles(array $roles, $action = null) : array 
+
+// Actions will be called on instance of this module returned by this method. Default is $this.
+public function elaGetInstanceForAction()
+
+// Convinient method for plain text output. Sets HTTP header text/plain and echo $str.
+final public function elaOutText(?string $str = null)
+
+// Convinient method for html output. Sets HTTP header text/html and echo $str.
+final public function elaOutHtml(?string $str = null)
+
+// Convinient method for json output. Sets HTTP header application/json and echo serialized $json.
+final public function elaOutJson(?array $json = null)
+
+// nvm
 protected function elaViewsPrefix(): string
 final public function elaGetView(string $key): string
 final public function elaView(string $name, array $args=[]) : string
-
-// Return instance where requested action should be run. Returns self by default.
-public function elaGetActionInstance()
-
 final public function elaAction_script()
-
-final public function elaOutText(?string $str = null)
-final public function elaOutHtml(?string $str = null)
-final public function elaOutJson(?array $json = null)
 
 ```
 
