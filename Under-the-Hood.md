@@ -120,7 +120,7 @@ final public function modules() : array
 final public function view(string $template, array $args = []) : string 
 ```
 Static public interace:
-```
+```php
 // Check if class is eladmin module.
 final static public function isModule($class) : bool 
 
