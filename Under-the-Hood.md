@@ -72,6 +72,7 @@ protected $logLevel = \Monolog\Logger::ERROR;
 ```
 
 ### Public Interface
+Public methods:
 ```php
 // Run Eladmin. It's just a wrapper of method runNoCatch catching exceptions.
 final public function run() : void 
@@ -114,14 +115,14 @@ final public function module(?string $elakey = null) : ?object
 
 // Return instances of all modules user is authorized to work with.
 final public function modules() : array 
+
+// Render a view. Passes $args and instance of eladmin as $eladmin to the template.
+final public function view(string $template, array $args = []) : string 
 ```
 Static public interace:
 ```
 // Check if class is eladmin module.
 final static public function isModule($class) : bool 
-
-// Render a view. Passes $args and instance of eladmin as $eladmin to the template.
-final public function view(string $template, array $args = []) : string 
 
 // Check if eladmin was run with ajax request.
 final static public function isAjaxRequest() : bool
