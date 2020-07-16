@@ -107,6 +107,9 @@ final public function asset(string $path, ?string $version = null) : string
 // Returns username to show it in templates. Returns null if authorization is off.
 final public function username() : ?string
 
+// Return authorization instance. Returns null if authorization is off.
+final public function user() : ?object
+
 // Returns true if user is authorized to run the action of the module.
 final public function auth($module, ?string $action = null) : bool 
 
@@ -186,6 +189,10 @@ private function initMonolog() : void
 ```
 
 ## Module trait
+Trait's code is simply copied into class which is using it. To minimalise possible conflicts with existing methods and properties, modules should use **ela**-prefix.
+
+Module needs to have access to Eladmin core object and it needs to know its elakey. These properties are initialized by calling `elaInit` method.
+
 ```php
 private $eladmin = null;
 private $elakey = null;
