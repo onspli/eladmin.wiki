@@ -130,10 +130,7 @@ final static public function isModule($class) : bool
 // Check if eladmin was run with ajax request.
 final static public function isAjaxRequest() : bool
 
-// Refresh page (or exit if ajax request)
-final static public function refresh() : void
-
-// Redirect (or exit if ajax request)
+// Redirect (or exit if ajax request). Default url = homepage
 final static public function redirect(string $url = '.') : void 
 
 // We want action keys to be case insensitive. Convert action to lowercase.
