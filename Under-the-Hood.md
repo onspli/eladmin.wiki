@@ -133,6 +133,56 @@ final static public function refresh() : void
 // Redirect (or exit if ajax request)
 final static public function redirect(string $url = '.') : void 
 
+// We want action keys to be case insensitive. Convert action to lowercase.
+final static public function normalizeActionName(string $action) : string
+```
+
+To Doc:
+```php
+// modules instances
+private $imodules = [];
+
+// authorization instance
+private $iauth = null;
+
+// blade template engine instance
+private $blade = null;
+
+// gettext translator
+private $t;
+
+// monolog Logger
+public $log;
+
+// requested action
+private $actionkey = null;
+
+// requested module
+private $modulekey = null;
+
+// TODO: change concept of testing?
+public $consecutive = false;
+
+final public function elaGetAuthorizedRolesActions()
+final public function elaGetAuthorizedRoles()
+final public function elaAuth(?string $action = null) : bool
+final public function elaGetActionInstance()
+
+final public function elaActionAccount()
+final public function elaActionAccountForm()
+
+final private function assetpath() : ?string 
+private function renderAsset($assetpath) : void
+
+public function consecutiveScript()
+protected function testinit()
+private function initLocalization()
+private function initSessions()
+private function initBladeTemplates()
+private function initAuthorization()
+private function initAllModules()
+private function initMonolog() : void
+
 ```
 
 
