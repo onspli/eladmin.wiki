@@ -118,6 +118,15 @@ final public function modules() : array
 // Render a view. Passes $args and instance of eladmin as $eladmin to the template.
 final public function view(string $template, array $args = []) : string 
 
+// Check if eladmin was run with ajax request.
+final static public function isAjaxRequest() : bool
+
+// Refresh page (or exit if ajax request)
+final static public function refresh() : void
+
+// Redirect (or exit if ajax request)
+final static public function redirect(string $url = '.') : void 
+
 ```
 
 
