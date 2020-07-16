@@ -68,7 +68,7 @@ protected $cache = __DIR__ . '/../cache';
 protected $views = null;
 
 // override to set monolog report level, null for no output
-protected $logLevel = \Monolog\Logger::DEBUG;
+protected $logLevel = \Monolog\Logger::ERROR;
 ```
 
 ### Public Interface
@@ -93,9 +93,6 @@ final public function actionkey() : ?string
 
 // Return requested module key, null if no module requested
 final public function modulekey() : ?string
-
-// Return requested asset path, null if no asset requested
-final public function assetpath() : ?string  
 
 // Return current CSRF token
 final public function CSRFToken() : string 
