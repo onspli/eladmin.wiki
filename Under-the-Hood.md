@@ -190,7 +190,7 @@ private $elakey = null;
 // format ['read' => [], 'write' => ['admin']]
 // protected $elaActionRoles = [];
 
-// action names for elaActionRoles is expensive, we want to do it only once
+// normalizing action names for elaActionRoles is expensive, we want to do it only once
 private $elaActionNamesNormalized = false;
 
 // Each module has to be initialized with eladmin instance and its own elakey.
