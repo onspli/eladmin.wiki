@@ -81,7 +81,7 @@ Public methods:
 final public function run() : void 
 
 // Run Eladmin. The main function which processes the requests.
-final public function runNoCatch(): void 
+final public function runNoCatch() : void 
 
 // Return administration title to show it in templates.
 final public function title() : string
