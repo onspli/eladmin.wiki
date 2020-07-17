@@ -196,6 +196,9 @@ private $elaActionNamesNormalized = false;
 // Each module has to be initialized with eladmin instance and its own elakey.
 final public function elaInit($eladmin, $elakey) : void
 
+// Check if module was initialized.
+final public function elaInitCheck() : void 
+
 // Each module has its elakey - index in modules array - used to address requests.
 final public function elakey() : string
 
