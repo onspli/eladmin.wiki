@@ -124,6 +124,9 @@ final public function modules() : array
 
 // Render a view. Passes $args and instance of eladmin as $eladmin to the template.
 final public function view(string $template, array $args = []) : string 
+
+// monolog Logger
+final public function log() : object
 ```
 Static public interace:
 ```php
@@ -140,40 +143,14 @@ final static public function redirect(string $url = '.') : void
 final static public function normalizeActionName(string $action) : string
 ```
 
-To Doc:
+Actions:
 ```php
-// modules instances
-private $imodules = [];
-
-// authorization instance
-private $iauth = null;
-
-// blade template engine instance
-private $blade = null;
-
-// gettext translator
-private $t;
-
-// monolog Logger
-public $log;
-
-// requested action
-private $actionkey = null;
-
-// requested module
-private $modulekey = null;
-
-// TODO: change concept of testing?
-public $consecutive = false;
-
-final public function elaGetAuthorizedRolesActions()
-final public function elaGetAuthorizedRoles()
-final public function elaAuth(?string $action = null) : bool
-final public function elaGetActionInstance()
-
 final public function elaActionAccount()
 final public function elaActionAccountForm()
+```
 
+Private methods:
+```php
 final private function assetpath() : ?string 
 private function renderAsset($assetpath) : void
 
@@ -185,7 +162,6 @@ private function initBladeTemplates()
 private function initAuthorization()
 private function initAllModules()
 private function initMonolog() : void
-
 ```
 
 ## Module trait
