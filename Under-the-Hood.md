@@ -224,13 +224,13 @@ final public function elaSetRoles(array $roles, $action = null) : void
 final public function elaGetInstanceForAction() : object
 
 // Convinient method for plain text output. Sets HTTP header text/plain and echo $str.
-final public function elaOutText(?string $str = null) : void
+final static public function elaOutText(?string $str = null) : void
 
 // Convinient method for html output. Sets HTTP header text/html and echo $str.
-final public function elaOutHtml(?string $str = null) : void
+final static public function elaOutHtml(?string $str = null) : void
 
 // Convinient method for json output. Sets HTTP header application/json and echo serialized $json.
-final public function elaOutJson(?array $json = null) : void
+final static public function elaOutJson(?array $json = null) : void
 
 // nvm
 protected function elaViewsPrefix(): string
