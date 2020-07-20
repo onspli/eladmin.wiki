@@ -22,11 +22,6 @@ Each module is identified by its `elakey` which is equal to its index in `Eladmi
 Show login page or reditect to first authorized module (if already logged in).
 
 ```
-?elaasset=<path>
-```
-Render asset. `path` is relative to `assets` directory
-
-```
 ?elalogout
 ```
 Logout. Returns `UnathorizedException` if ajax request, or redirect to `.`
@@ -40,6 +35,11 @@ Login. Passing credentials is a scope of authorization module. Redirect to `.` i
 ?elamodule=<elakey>
 ```
 Render webpage with the admin interface of the module.
+
+```
+?elamodule=<elakey>&elaasset=<path>
+```
+Render asset. `path` is relative to `assets` subfoler in module views directory
 
 ```
 ?elamodule=<elakey>&elaaction=<action>&elatoken=<csrftoken>
