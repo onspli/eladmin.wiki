@@ -152,8 +152,26 @@ final public function elaActionAccount()
 final public function elaActionAccountForm()
 ```
 
-Private methods:
+Private methods and properties:
 ```php
+// modules instances
+private $imodules = [];
+
+// authorization instance
+private $iauth = null;
+
+// gettext translator
+private $t;
+
+// monolog Logger
+private $log;
+
+// requested action
+private $actionkey = null;
+
+// requested module
+private $modulekey = null;
+
 private function assetpath() : ?string 
 private function renderAsset($assetpath) : void
 
@@ -239,7 +257,7 @@ final public function elaAction_script()
 ```
 
 Convenient output methods:
-```
+```php
 // Convinient method for plain text output. Sets HTTP header text/plain and echo $str.
 final static public function elaOutText(?string $str = null) : void
 
