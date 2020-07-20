@@ -105,7 +105,7 @@ final public function CSRFToken() : string
 final public function request($module, ?string $action = null, array $args = []) : string 
 
 // Create asset url, file path relative to /assets directory. Default $version = time()
-final public function asset(string $path, ?string $version = null) : string 
+final public function asset($module, string $path, ?string $version = null) : string 
 
 // Returns username to show it in templates. Returns null if authorization is off.
 final public function username() : ?string
@@ -175,8 +175,8 @@ private $modulekey = null;
 // Extends array of directories of views and assets
 private function views(array $views = []) : array 
 
+// Return requested asset path, null if no asset requested
 private function assetpath() : ?string 
-private function renderAsset($assetpath) : void
 
 private function initLocalization() : void
 private function initSessions() : void
@@ -236,6 +236,9 @@ public function elaIcon() : string
 // Return url for this module.
 final public function elaRequest($action = null, $args = []) : string 
 
+// Create asset url, file path relative to /assets directory. Default $version = time()
+final public function elaAsset(string $path, ?string $version = null) : string 
+
 // Get roles authorized to work with the module, or specific action. Empty array means any role is authorized.
 final public function elaRoles($action = null) : array
 
@@ -254,8 +257,8 @@ public function eleBlade() : Blade
 // Return rendered view.
 final public function elaView(string $name, array $args = []) : string
 
-// Generate javascript asset
-final public function elaAction_script() 
+// Determinate asset content-type and print it.
+public function elaFile($path) : void 
 
 ```
 
