@@ -163,9 +163,6 @@ private function initCache() : void
 private function initAuthorization() : void
 private function initAllModules() : void
 private function initMonolog() : void
-
-public function consecutiveScript()
-protected function testinit()
 ```
 
 ## Module trait
@@ -210,37 +207,28 @@ final public function elakey() : string
 final public function elaAuth(?string $action = null) : bool 
 
 // Get name of the module.
-public function elaGetTitle() : string
+public function elaTitle() : string
 
 // Get icon of the module.
-public function elaGetIcon() : string 
+public function elaIcon() : string 
 
 // Return url for this module.
 final public function elaRequest($action = null, $args = []) : string 
 
 // Get roles authorized to work with the module, or specific action. Empty array means any role is authorized.
-final public function elaGetRoles($action = null) : array
+final public function elaRoles($action = null) : array
 
 // Set roles authorized to work with the module, or specific action. Empty array means any role is authorized.
 final public function elaSetRoles(array $roles, $action = null) : void 
 
 // Actions will be called on instance of this module returned by this method. Default is $this.
-final public function elaGetInstanceForAction() : object
-
-// Convinient method for plain text output. Sets HTTP header text/plain and echo $str.
-final static public function elaOutText(?string $str = null) : void
-
-// Convinient method for html output. Sets HTTP header text/html and echo $str.
-final static public function elaOutHtml(?string $str = null) : void
-
-// Convinient method for json output. Sets HTTP header application/json and echo serialized $json.
-final static public function elaOutJson(?array $json = null) : void
+final public function elaInstanceForAction() : object
 
 // Returns array of blade templates directories.
-public function elaGetViews() : array
+public function elaViews() : array
 
 // Return Blade instance
-public function eleGetBlade() : Blade 
+public function eleBlade() : Blade 
 
 // Return rendered view.
 final public function elaView(string $name, array $args = []) : string
@@ -250,4 +238,15 @@ final public function elaAction_script()
 
 ```
 
+Convenient output methods:
+```
+// Convinient method for plain text output. Sets HTTP header text/plain and echo $str.
+final static public function elaOutText(?string $str = null) : void
+
+// Convinient method for html output. Sets HTTP header text/html and echo $str.
+final static public function elaOutHtml(?string $str = null) : void
+
+// Convinient method for json output. Sets HTTP header application/json and echo serialized $json.
+final static public function elaOutJson(?array $json = null) : void
+```
 
