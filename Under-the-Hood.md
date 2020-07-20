@@ -172,6 +172,9 @@ private $actionkey = null;
 // requested module
 private $modulekey = null;
 
+// Extends array of directories of views and assets
+private function views(array $views = []) : array 
+
 private function assetpath() : ?string 
 private function renderAsset($assetpath) : void
 
@@ -242,7 +245,7 @@ final public function elaSetRoles(array $roles, $action = null) : void
 // Actions will be called on instance of this module returned by this method. Default is $this.
 final public function elaInstanceForAction() : object
 
-// Returns array of blade templates directories.
+// Extends array of directories of views and assets
 public function elaViews() : array
 
 // Return Blade instance
