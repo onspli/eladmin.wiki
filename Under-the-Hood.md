@@ -232,11 +232,17 @@ final static public function elaOutHtml(?string $str = null) : void
 // Convinient method for json output. Sets HTTP header application/json and echo serialized $json.
 final static public function elaOutJson(?array $json = null) : void
 
-// nvm
-protected function elaViewsPrefix(): string
-final public function elaGetView(string $key): string
-final public function elaView(string $name, array $args=[]) : string
-final public function elaAction_script()
+// Returns array of blade templates directories.
+public function elaGetViews() : array
+
+// Return Blade instance
+public function eleGetBlade() : Blade 
+
+// Return rendered view.
+final public function elaView(string $name, array $args = []) : string
+
+// Generate javascript asset
+final public function elaAction_script() 
 
 ```
 
