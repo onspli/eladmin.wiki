@@ -84,7 +84,7 @@ final public function run() : void
 final public function runNoCatch() : void 
 
 // Return administration title to show it in templates.
-final public function title() : string
+public function title() : string
 
 // Get eladmin version
 final public function version() : string 
@@ -154,17 +154,18 @@ final public function elaActionAccountForm()
 
 Private methods:
 ```php
-final private function assetpath() : ?string 
+private function assetpath() : ?string 
 private function renderAsset($assetpath) : void
+
+private function initLocalization() : void
+private function initSessions() : void
+private function initCache() : void
+private function initAuthorization() : void
+private function initAllModules() : void
+private function initMonolog() : void
 
 public function consecutiveScript()
 protected function testinit()
-private function initLocalization()
-private function initSessions()
-private function initBladeTemplates()
-private function initAuthorization()
-private function initAllModules()
-private function initMonolog() : void
 ```
 
 ## Module trait
