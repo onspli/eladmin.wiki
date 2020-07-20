@@ -72,9 +72,6 @@ protected $logLevel = \Monolog\Logger::ERROR;
 
 // override to set monolog log file
 protected $logFile = __DIR__ . '/../mono.log';
-
-// override to add actions before the start of request proccessing
-protected function prerun() : void 
 ```
 
 ### Public Interface
